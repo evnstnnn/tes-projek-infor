@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pemantauan Konsumsi Energi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f2f2f2;
+        }
+        h2 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 450px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #3a7afe;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #2c5edb;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f0ff;
+            border-left: 4px solid #3a7afe;
+        }
+        .warning {
+            background: #ffecec;
+            border-left: 4px solid red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistem Pemantauan Konsumsi Energi</h2>
+
+    <label>Jumlah perangkat:</label>
+    <input type="number" id="jumlahPerangkat" min="1">
+
+    <button onclick="buatForm()">Buat Form Input</button>
+
+    <div id="formContainer"></div>
+    <div id="hasil"></div>
+</div>
+
+<script>
+function buatForm() {
+    let jumlah = document.getElementById("jumlahPerangkat").value;
+    let container = document.getElementById("formContainer");
+    container.innerHTML = "";
+
+    if (jumlah <= 0) return;
+
+    for (let i = 0; i < jumlah; i++) {
+        container.innerHTML += `
+            <h3>Perangkat ke-${i+1}</h3>
+            <input type="text" id="nama${i}" placeholder="Nama perangkat">
+            <input type="number" id="daya${i}" placeholder="Daya (Watt)">
+            <input type="number" id="jam${i}" placeholder="Durasi penggunaan (jam/hari)">
+        `;
+    }
+
+    container.innerHTML += `<button onclick="hitungEnergi()">Hitung Energi</button>`;
+}
+
+function hitungEnergi() {
+    let jumlah = document.getElementById("jumlahPerangkat").value;
+    let totalEnergi = 0;
+
+    for (let i = 0; i < jumlah; i++) {
+        let daya = parseFloat(document.getElementById(`daya${i}`).value);
+        let jam = parseFloat(document.getElementById(`jam${i}`).value);
+
+        let energi = (daya * jam) / 1000; // kWh
+        totalEnergi += energi;
+    }
+
+    let hasil = document.getElementById("hasil");
+    let msg = `<div class='result'>Total konsumsi energi per hari: <b>${totalEnergi.toFixed(2)} kWh</b><br>`;
+
+    if (totalEnergi > 10) {
+        msg += `<div class='warning'><b>Peringatan:</b> Konsumsi energi tinggi! Cobalah menghemat penggunaan.</div>`;
+    } else {
+        msg += `<div class='result'>Konsumsi energi tergolong efisien.</div>`;
+    }
+
+    msg += `</div>`;
+    hasil.innerHTML = msg;
+}
+</script>
+
+</body>
+</html>
